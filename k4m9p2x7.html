@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>💖</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        background: radial-gradient(circle at top, #ff758c, #ff7eb3);
+        font-family: 'Segoe UI', cursive, sans-serif;
+    }
+    .card {
+        background: rgba(255,255,255,0.9);
+        padding: 40px;
+        border-radius: 25px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        z-index: 2;
+        animation: fadeIn 2s ease-in-out;
+        max-width: 90%;
+    }
+    h1 {
+        font-size: 2.4em;
+        color: #c9184a;
+        font-weight: 900;
+    }
+    p {
+        font-size: 1.4em;
+        color: #a4133c;
+        font-weight: 700;
+        margin-top: 20px;
+    }
+    button {
+        margin-top: 25px;
+        padding: 15px 35px;
+        font-size: 1.3em;
+        font-weight: 800;
+        border: none;
+        border-radius: 40px;
+        background: linear-gradient(45deg, #ff4d6d, #ff758f);
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    button:hover {
+        transform: scale(1.08);
+        box-shadow: 0 15px 25px rgba(0,0,0,0.3);
+    }
+    .yes-text {
+        display: none;
+        margin-top: 20px;
+        font-size: 1.6em;
+        color: #6a040f;
+        font-weight: 900;
+    }
+    @keyframes fadeIn {
+        from {opacity: 0; transform: scale(0.85);}
+        to {opacity: 1; transform: scale(1);}
+    }
+    .heart {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: red;
+        transform: rotate(45deg);
+        animation: float 6s infinite ease-in;
+    }
+    .heart::before, .heart::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: red;
+        border-radius: 50%;
+    }
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: -10px; top: 0; }
+
+    @keyframes float {
+        0% {transform: translateY(100vh) rotate(45deg); opacity: 1;}
+        100% {transform: translateY(-10vh) rotate(45deg); opacity: 0;}
+    }
+
+    .balloon {
+        position: absolute;
+        bottom: -100px;
+        width: 40px;
+        height: 55px;
+        border-radius: 50%;
+        animation: rise 8s infinite ease-in;
+    }
+    @keyframes rise {
+        0% {transform: translateY(0); opacity: 1;}
+        100% {transform: translateY(-120vh); opacity: 0;}
+    }
+
+    .tap {
+        margin-top: 10px;
+        font-size: 0.85em;
+        color: #6c757d;
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>I love you Pugnacious, will you be my forever Valentine?? 💕</h1>
+    <p>
+        I'll always love my double A 💖<br><br>
+        Happy Valentine's week!! 💘
+    </p>
+    <button onclick="sayYes()">YES 💍</button>
+    <div class="yes-text" id="yesText">YAYYY!! 💖 Forever starts now 🥰💫</div>
+    <div class="tap">✨ Tap anywhere for music ✨</div>
+</div>
+
+<audio id="bgm" loop>
+  <source src="https://files.catbox.moe/4z8l9y.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const music = document.getElementById('bgm');
+    document.body.addEventListener('click', () => {
+        music.play();
+    }, { once: true });
+
+    function sayYes() {
+        document.getElementById('yesText').style.display = 'block';
+        for (let i = 0; i < 30; i++) {
+            setTimeout(createHeart, i * 100);
+        }
+    }
+
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }
+
+    function createBalloon() {
+        const balloon = document.createElement('div');
+        balloon.className = 'balloon';
+        balloon.style.left = Math.random() * 100 + 'vw';
+        balloon.style.background = ['#ff4d6d','#ff758f','#ff8fab','#ffc2d1'][Math.floor(Math.random()*4)];
+        balloon.style.animationDuration = (6 + Math.random() * 4) + 's';
+        document.body.appendChild(balloon);
+        setTimeout(() => balloon.remove(), 8000);
+    }
+
+    setInterval(createHeart, 350);
+    setInterval(createBalloon, 900);
+</script>
+
+</body>
+</html>
